@@ -28,10 +28,15 @@ jobs:
           sudo mkswap /swapfile
           sudo swapon /swapfile
 
-      - name: Descargar mapa de Espana
+      - name: Descargar y verificar mapa de Espana
         run: |
           mkdir -p data
-          wget -q -O data/spain-latest.osm.pbf https://geofabrik.de
+          cd data
+          curl -fL --retry 5 --retry-delay 5 -o spain-latest.osm.pbf https://geofabrik.de
+          curl -fL --retry 5 --retry-delay 5 -o spain-latest.osm.pbf.md5 https://geofabrik.de.md5
+          ls -lh spain-latest.osm.pbf
+          md5sum -c spain-latest.osm.pbf.md5
+          rm spain-latest.osm.pbf.md5
 
       - name: Preprocesar OSRM (v5.27.1 estable)
         run: |
@@ -44,6 +49,7 @@ jobs:
         run: |
           tar -czf spain-osrm.tar.gz -C data .
           rm -rf data
+          ls -lh spain-osrm.tar.gz
 
       - name: Subir a Releases
         uses: softprops/action-gh-release@v2
