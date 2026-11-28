@@ -47,11 +47,12 @@ jobs:
           docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-partition /data/spain-latest.osrm
           docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-customize /data/spain-latest.osrm
 
-      - name: Comprimir archivos
+        - name: Comprimir archivos
         run: |
-          tar -czf spain-osrm.tar.gz -C data .
-          rm -rf data
+          sudo tar -czf spain-osrm.tar.gz -C data .
+          sudo rm -rf data
           ls -lh spain-osrm.tar.gz
+
 
       - name: Subir a Releases
         uses: softprops/action-gh-release@v2
