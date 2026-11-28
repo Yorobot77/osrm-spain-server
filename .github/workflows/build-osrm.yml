@@ -21,25 +21,24 @@ jobs:
           docker-images: true
           swap-storage: true
 
-      - name: Crear 16GB de Swap para evitar falta de RAM
+      - name: Crear 16GB de Swap
         run: |
           sudo fallocate -l 16G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
-          free -h
 
       - name: Descargar mapa de Espana
         run: |
           mkdir -p data
           wget -q -O data/spain-latest.osm.pbf https://geofabrik.de
 
-      - name: Preprocesar OSRM
+      - name: Preprocesar OSRM (v5.27.1 estable)
         run: |
-          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/spain-latest.osm.pbf
+          docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-extract -p /opt/car.lua /data/spain-latest.osm.pbf
           rm data/spain-latest.osm.pbf
-          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-partition /data/spain-latest.osrm
-          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-customize /data/spain-latest.osrm
+          docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-partition /data/spain-latest.osrm
+          docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-customize /data/spain-latest.osrm
 
       - name: Comprimir archivos
         run: |
