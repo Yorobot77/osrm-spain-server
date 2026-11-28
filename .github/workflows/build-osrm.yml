@@ -1,1 +1,47 @@
+name: Procesar Mapa OSRM Espana
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-map:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Liberar espacio en disco
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Descargar mapa de Espana
+        run: |
+          mkdir -p data
+          wget -q -O data/spain-latest.osm.pbf https://geofabrik.de
+
+      - name: Preprocesar OSRM
+        run: |
+          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/spain-latest.osm.pbf
+          rm data/spain-latest.osm.pbf
+          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-partition /data/spain-latest.osrm
+          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-customize /data/spain-latest.osm.pbf
+
+      - name: Comprimir archivos
+        run: |
+          tar -czf spain-osrm.tar.gz -C data .
+          rm -rf data
+
+      - name: Subir a Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-spain
+          name: Mapa OSRM Espana
+          files: spain-osrm.tar.gz
 
