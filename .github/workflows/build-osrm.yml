@@ -21,6 +21,14 @@ jobs:
           docker-images: true
           swap-storage: true
 
+      - name: Crear 16GB de Swap para evitar falta de RAM
+        run: |
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+
       - name: Descargar mapa de Espana
         run: |
           mkdir -p data
@@ -44,4 +52,3 @@ jobs:
           tag_name: v1.0-spain
           name: Mapa OSRM Espana
           files: spain-osrm.tar.gz
-
