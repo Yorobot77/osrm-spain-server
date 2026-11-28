@@ -31,7 +31,7 @@ jobs:
           docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/spain-latest.osm.pbf
           rm data/spain-latest.osm.pbf
           docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-partition /data/spain-latest.osrm
-          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-customize /data/spain-latest.osm.pbf
+          docker run --rm -v "${{ github.workspace }}/data:/data" osrm/osrm-backend osrm-customize /data/spain-latest.osrm
 
       - name: Comprimir archivos
         run: |
