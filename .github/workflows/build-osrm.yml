@@ -32,11 +32,13 @@ jobs:
         run: |
           mkdir -p data
           cd data
-          curl -A "Mozilla/5.0" -fL --retry 5 --retry-delay 5 -o spain-latest.osm.pbf "https://geofabrik.de"
-          curl -A "Mozilla/5.0" -fL --retry 5 --retry-delay 5 -o spain-latest.osm.pbf.md5 "https://geofabrik.de.md5"
-          ls -lh spain-latest.osm.pbf
-          md5sum -c spain-latest.osm.pbf.md5
-          rm spain-latest.osm.pbf.md5
+          HOST="download.geofabrik.de"
+          FILE="spain-latest.osm.pbf"
+          curl -A "Mozilla/5.0" -fL --retry 5 --retry-delay 5 -o "$FILE" "https://${HOST}/europe/${FILE}"
+          curl -A "Mozilla/5.0" -fL --retry 5 --retry-delay 5 -o "${FILE}.md5" "https://${HOST}/europe/${FILE}.md5"
+          ls -lh "$FILE"
+          md5sum -c "${FILE}.md5"
+          rm "${FILE}.md5"
 
       - name: Preprocesar OSRM
         run: |
