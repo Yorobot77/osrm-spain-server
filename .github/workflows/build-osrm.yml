@@ -28,7 +28,7 @@ jobs:
           sudo mkswap /swapfile
           sudo swapon /swapfile
 
-            - name: Descargar y verificar mapa de Espana
+      - name: Descargar y verificar mapa de Espana
         run: |
           mkdir -p data
           cd data
@@ -38,7 +38,7 @@ jobs:
           md5sum -c spain-latest.osm.pbf.md5
           rm spain-latest.osm.pbf.md5
 
-      - name: Preprocesar OSRM (v5.27.1 estable)
+      - name: Preprocesar OSRM
         run: |
           docker run --rm -v "${{ github.workspace }}/data:/data" ghcr.io/project-osrm/osrm-backend:v5.27.1 osrm-extract -p /opt/car.lua /data/spain-latest.osm.pbf
           rm data/spain-latest.osm.pbf
