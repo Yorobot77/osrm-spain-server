@@ -5,7 +5,7 @@ mkdir -p /data
 
 if [ ! -f /data/spain-latest.osrm ]; then
   echo "Descargando mapa procesado de Espana..."
-  python3 -c "import os, urllib.request; urllib.request.urlretrieve(os.environ['MAP_URL'], '/data/spain.tar.gz')"
+  /bin/busybox wget -O /data/spain.tar.gz "$MAP_URL"
   echo "Descomprimiendo archivos..."
   tar -xzf /data/spain.tar.gz -C /data
   rm /data/spain.tar.gz
