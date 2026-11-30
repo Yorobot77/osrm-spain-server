@@ -13,4 +13,5 @@ if [ ! -f /data/spain-latest.osrm ]; then
 fi
 
 echo "Iniciando servidor OSRM..."
-exec osrm-routed --algorithm mld --max-table-size 10000 /data/spain-latest.osrm
+exec osrm-routed --algorithm mld --ip :: --port 5000 --max-table-size 10000 /data/spain-latest.osrm
+
